@@ -22,11 +22,14 @@ has more than one reasonable reading.
 `/write-spec` turns the conversation into a spec without interviewing you again.
 `/split-tickets` cuts that spec into bounded tickets and the dependency graph between them.
 `/implement` builds one ticket, a batch, or the whole spec on a branch. When the work is wide,
-it gives each ticket its own worktree and subagent, and merges them onto one integration
-branch. It ends by calling the rest of the chain itself. `/review-code` runs three parallel
+it groups the tickets into PRs, gives each ticket its own worktree and subagent, and merges
+each finished ticket onto its PR's integration branch. A large ticket gets a PR of its own,
+small tickets touching the same code share one, and a PR that needs another PR's code stacks
+on it. It ends by calling the rest of the chain itself, once per PR. `/review-code` runs three parallel
 axes over the diff, and every finding gets fixed. `/commit` discovers the repo's commit
 convention and splits the work into messages. `/raise-pr` pushes the branch and opens the PR
-ready for review, so the run ends with something to review.
+ready for review, so the run ends with something to review. The review runs the spec's
+verification commands as well as reading the diff.
 
 For a small change, collapse the middle: `/settle` then `/implement`. `/write-spec` and
 `/split-tickets` earn their place once the work outlives one session or gets handed to someone
@@ -42,7 +45,8 @@ else.
 the cause. It stops at a proven cause. If the fix is bigger than the diagnosis or touches
 several places, hand it to `/implement`; otherwise fix it in place and review.
 
-`/commit` never pushes. `/raise-pr` pushes and opens a PR only when you ask it to raise one, or when `/implement` finishes work that came from a spec or a ticket. Asked only for a
+`/commit` never pushes. `/raise-pr` pushes and opens a PR only when you ask it to raise one,
+or when `/implement` finishes work that came from a spec or a ticket. Asked only for a
 description, it returns the text. A fix that `/diagnose` hands to `/implement` stops at the
 commit. Merging the PR stays yours.
 
@@ -52,6 +56,11 @@ A fan-out runs unattended once you approve its frame, but only if nothing stops 
 Run it in a permission mode that allows `git`, `gh`, and the repo's install and test
 commands, such as auto mode or an allowlist in `.claude/settings.json`. In a run nobody is
 watching, `/implement` skips its request for `/verify`, and the PR says so.
+
+A fan-out records its approved frame and an append-only log in `<scratch>/implement/<run>/`,
+and works out where it stands from that log and from git, never from memory. A todo item
+points it back at the run after a compaction. After a restart, run `/implement` on the same
+spec and it picks the run up.
 
 ### Landing in an unfamiliar repo
 
@@ -167,12 +176,12 @@ Defaults, all overridable with `/setup`:
 | Scratch | `.scratch/`          |
 | Docs    | `docs/`              |
 
-A fan-out puts its worktrees in `<scratch>/worktrees/` and its subagent reports in
-`<scratch>/implement/`.
+A fan-out puts its worktrees in `<scratch>/worktrees/<run>/`, and its frame, log, and
+subagent reports in `<scratch>/implement/<run>/`.
 
 `docs/` is committed, `.scratch/` is transient and gitignored. A ticket is committed because an
-agent on another machine has to read it. A worktree or a worker's report is not, because it is
-gone when the run ends.
+agent on another machine has to read it. A worktree, a worker's report, or a run's state is not,
+because only the machine that ran it needs it.
 
 Skills are stack-agnostic. They discover build and test commands from the repo rather than
 assuming a toolchain.

@@ -35,6 +35,7 @@ Given a spec with no tickets and more than one piece of work in it, call the Ski
 | One ticket, small                      | Build it here                            |
 | One ticket, large or well isolated     | Dispatch one `implementer`               |
 | A spec with tickets, or several tickets | Read [FANOUT.md](FANOUT.md) and follow it |
+| A batch that stopped, or a todo item naming a fan-out run | Read the Resume section of [FANOUT.md](FANOUT.md) |
 
 **Gate before dispatching more than one subagent.** Show the frame in FANOUT.md and wait for
 approval. A parallel fan-out is expensive and cannot be un-spent. One subagent on an approved
@@ -43,7 +44,7 @@ ticket is a normal step and needs no gate.
 **Work on a branch, every run.** When the current branch is the repo's default branch,
 create one named after the ticket or the spec, following the branch names already in
 `git branch -a`. When the current branch is not the default, build on it. A fan-out skips
-this step. Its integration branch, named after the spec, is the run's branch.
+this step. Its integration branches, one per PR, are the run's branches.
 
 ## 3. Build
 
@@ -104,22 +105,26 @@ not exist, or verification cannot pass for a reason outside your scope.
   call the Skill tool with "oliverjwroberts-dotclaude:record-decision" rather than letting it
   evaporate into a report nobody rereads.
 
+In the steps below, the base is the branch the run started from, or the default branch when
+this run created the branch from it. In a fan-out, it is the base FANOUT.md gives the PR.
+
 Then, in order:
 
 1. **Commit** anything still uncommitted. Call the Skill tool with
    "oliverjwroberts-dotclaude:commit".
 2. **Review the combined change.** Call the Skill tool with
-   "oliverjwroberts-dotclaude:review-code" on the branch.
-3. **Fix every finding** in this run, in one `implementer`. Do not call `implement` again for
-   it. A finding too large for one fix pass becomes a
+   "oliverjwroberts-dotclaude:review-code" on the branch and its base. Pass the commands in
+   the "How to verify" sections of the tickets in this change, and the repo's full test
+   command, so the review runs them.
+3. **Fix every finding** in this run, in one `implementer` whose brief names the worktree and
+   branch to work in. Do not call `implement` again for it. A finding too large for one fix pass becomes a
    ticket in the format of [TICKET.md](../split-tickets/TICKET.md), filed in the tracker.
    Commit the fixes.
 4. **Raise the PR**, only when the work came from a spec or a ticket, the branch has commits
    ahead of its base, and the branch has no open PR. Call the Skill tool with
-   "oliverjwroberts-dotclaude:raise-pr" and the argument `open <branch> <base>`. The base is
-   the branch the run started from, or the default branch when this run created the branch
-   from it. Pass it which tickets merged, which are blocked, which findings became tickets,
-   and which checks ran.
+   "oliverjwroberts-dotclaude:raise-pr" and the argument `open <branch> <base>`. Pass it
+   which tickets merged, which are blocked, which findings became tickets, and which checks
+   ran.
 
 Some runs stop after step 1: a fix that `review-code` or `diagnose` asked for, and any run on
 a branch that already has an open PR. The skill that asked for the fix owns its review. Say
