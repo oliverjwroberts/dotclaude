@@ -1,6 +1,5 @@
 # 0003. Fix every review finding before the PR opens
 
-Status: Accepted
 Date: 2026-10-08
 
 ## Context

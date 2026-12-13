@@ -1,6 +1,5 @@
 # 0002. Build a whole spec on one integration branch inside `implement`
 
-Status: Accepted
 Date: 2026-10-08
 
 ## Context
