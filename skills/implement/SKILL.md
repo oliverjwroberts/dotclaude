@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Build the work described by a ticket, a batch of tickets, or a spec, in this session or across dispatched subagents, and end with a draft PR. Use when a plan is agreed and it is time to write the code, when the user says to build it, implement it, ship it, or hand it to agents, or when tickets exist and need executing.
+description: Build the work described by a ticket, a batch of tickets, or a spec, in this session or across dispatched subagents, and end with a PR ready for review. Use when a plan is agreed and it is time to write the code, when the user says to build it, implement it, ship it, or hand it to agents, or when tickets exist and need executing.
 ---
 
 Build exactly what the ticket or spec describes, and nothing else.

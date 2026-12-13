@@ -26,11 +26,12 @@ Write down, and show the user:
   say so.
 - **Uncommitted changes.** Any that `git status` shows, other than the spec and ticket files.
   They do not reach any worktree, so ask whether the user wants them committed first.
-- **The ending.** The run ends with `review-code`, a fix pass over every finding, and a draft
-  PR from the integration branch into the starting branch, opened through `raise-pr`.
+- **The ending.** The run ends with `review-code`, a fix pass over every finding, and a PR
+  ready for review from the integration branch into the starting branch, opened through
+  `raise-pr`.
 
 Show the frame and wait for approval. This is the gate, and it is not optional. Approval
-covers the run up to the draft PR and nothing past it.
+covers the run up to the open PR and nothing past it.
 
 ## Prepare
 

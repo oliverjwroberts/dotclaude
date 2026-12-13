@@ -25,8 +25,8 @@ has more than one reasonable reading.
 it gives each ticket its own worktree and subagent, and merges them onto one integration
 branch. It ends by calling the rest of the chain itself. `/review-code` runs three parallel
 axes over the diff, and every finding gets fixed. `/commit` discovers the repo's commit
-convention and splits the work into messages. `/raise-pr` pushes the branch and opens a draft
-PR, so the run ends with something to review.
+convention and splits the work into messages. `/raise-pr` pushes the branch and opens the PR
+ready for review, so the run ends with something to review.
 
 For a small change, collapse the middle: `/settle` then `/implement`. `/write-spec` and
 `/split-tickets` earn their place once the work outlives one session or gets handed to someone
@@ -42,10 +42,9 @@ else.
 the cause. It stops at a proven cause. If the fix is bigger than the diagnosis or touches
 several places, hand it to `/implement`; otherwise fix it in place and review.
 
-`/commit` never pushes. `/raise-pr` pushes and opens a draft only when you ask it to raise a
-PR, or when `/implement` finishes work that came from a spec or a ticket. Asked only for a
+`/commit` never pushes. `/raise-pr` pushes and opens a PR only when you ask it to raise one, or when `/implement` finishes work that came from a spec or a ticket. Asked only for a
 description, it returns the text. A fix that `/diagnose` hands to `/implement` stops at the
-commit. Marking the PR ready and merging it stay yours.
+commit. Merging the PR stays yours.
 
 ### Leaving it running
 
@@ -96,7 +95,7 @@ when a task fits.
 | `/diagnose`        | Root cause, then the smallest fix at it       |
 | `/review-code`     | Three parallel axes over a diff               |
 | `/commit`          | Splits the work and writes the messages       |
-| `/raise-pr`        | The PR title and body, opened as a draft      |
+| `/raise-pr`        | The PR title and body, opened for review      |
 
 ### The writing standards
 

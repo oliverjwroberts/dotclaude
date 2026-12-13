@@ -22,7 +22,7 @@ session creates each ticket's worktree itself with `git worktree add`, branched 
 integration branch tip when that ticket is dispatched. Tickets run in parallel when the
 blocking graph allows it, after the user approves the frame. The session merges each finished
 ticket into the integration branch in a worktree of its own, then dispatches the tickets that
-merge unblocked. The run ends with one draft PR.
+merge unblocked. The run ends with one PR.
 
 ## Alternatives
 
