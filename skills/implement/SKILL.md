@@ -59,6 +59,9 @@ this step. Its integration branch, named after the spec, is the run's branch.
 - **Test-first where the repo has a suite and the change is testable.** Write the failing test,
   then the code. Where there is no harness, or the change is not unit-testable, say so and
   state how you verified it instead. Do not claim a discipline you did not follow.
+- **Take a mock's behaviour from the real dependency.** Use a recorded response, its docs or
+  types, or a contract test. A mock that returns, raises, or writes something the real
+  dependency never would makes the test pass against a world that does not exist.
 - **Verify before reporting.** A change you have not run is not done.
 - **Tests passing is not the same as the change working.** Where the change has something you
   can run, call the Skill tool with "run". Where the change deserves a harder look and the

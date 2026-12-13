@@ -11,7 +11,8 @@ a second bug wearing the first one's clothes.
 1. **Get a red feedback loop first.** Find or write the fastest check that fails _because of
    this bug_: a failing test, a script, a curl, one command. Nothing below is reliable until
    this exists, so do not skip it, and do not proceed on a check that fails for a different
-   reason.
+   reason. If you forced the failure by changing code or a fixture, diff against an unchanged
+   copy to prove the change landed before you trust the red.
 
 2. **Minimise.** Cut the reproduction down until every remaining part is load-bearing. The
    smallest reproduction usually names the cause.
