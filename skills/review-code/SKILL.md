@@ -12,11 +12,14 @@ Establish exactly what is under review before dispatching anything, and say what
 
 | The user said  | Range                                                                            |
 | :------------- | :------------------------------------------------------------------------------- |
-| Nothing        | Working tree plus staged: `git diff HEAD`                                        |
+| Nothing        | Uncommitted work: `git diff HEAD`, plus untracked files                          |
 | A branch or PR | Merge-base with the default branch: `git diff $(git merge-base <default> <branch>)..<branch>` |
-| "since X"      | `git diff X..HEAD`, where X is the commit, tag, or branch named                  |
+| "since X"      | `git diff --merge-base X`, plus untracked files, where X is the commit, tag, or branch named |
 
 `<branch>` is the branch named, or `HEAD` for the current one.
+
+List untracked files with `git ls-files --others --exclude-standard`. `git diff` never shows
+them, and a new file is often the largest part of a change.
 
 Find the default branch, `<default>`, with `git symbolic-ref --short refs/remotes/origin/HEAD`.
 When that fails, use `gh repo view --json defaultBranchRef -q .defaultBranchRef.name`. With no
@@ -33,7 +36,8 @@ referenced in the commit messages, or a file under `docs/specs/`, `docs/tickets/
 ## 3. Dispatch
 
 Read [AXES.md](AXES.md) and send **three** briefs to the `reviewer` agent in a single message
-so they run concurrently. Each brief carries the range, the repo's documented standards where
+so they run concurrently. Each brief carries the range, the untracked files when the range
+includes them, the repo's documented standards where
 relevant, the spec path where one exists, and exactly one axis definition from `AXES.md`.
 
 One axis per agent. An agent given two axes will let the louder one mask the quieter one,
