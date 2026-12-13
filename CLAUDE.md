@@ -46,8 +46,6 @@ directory is safest with a restart. Check the manifests with `claude plugin vali
   specs go under `docs/`. A fan-out's worktrees and worker reports go under `.scratch/`.
 - The artifact defaults live in `skills/setup/SKILL.md`, which is the one place they are
   configurable.
-- Subagents live in `agents/` and pin their own `model` and `effort`. Leave `effort` off
-  `scout`. Haiku 4.5 errors on it, and Claude Code then warns and retries without it, so the
-  field costs a round-trip and buys nothing.
+- Subagents live in `agents/` and pin their own `model` and `effort`.
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org):
   `type(scope): subject`, imperative mood, under 72 characters.

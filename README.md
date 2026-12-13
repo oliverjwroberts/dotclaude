@@ -127,9 +127,9 @@ Addressable directly as `@agent-<name>`, or dispatched by the skills.
 | Agent         | Model / effort | Role                                                                        |
 | :------------ | :------------- | :-------------------------------------------------------------------------- |
 | `implementer` | sonnet / high  | Builds one ticket. Reports scope it deliberately left alone.                |
-| `reviewer`    | opus / xhigh   | Reviews one axis of a diff. Dispatched three times per review. Read-only.   |
-| `scout`       | haiku          | Read-only locator. Returns `file:line` and a conclusion, never a file dump. |
-| `critic`      | opus / xhigh   | Attacks a plan for assumptions and failure modes. Proposes no fixes.        |
+| `reviewer`    | opus / high    | Reviews one axis of a diff. Dispatched three times per review. Read-only.   |
+| `scout`       | haiku / medium | Read-only locator. Returns `file:line` and a conclusion, never a file dump. |
+| `critic`      | fable / high   | Attacks a plan for assumptions and failure modes. Proposes no fixes.        |
 
 The discipline lives in the skills, not in these files. An agent definition holds only what a
 skill cannot set: identity, tool grant, model and effort pins, and report format.
@@ -140,13 +140,20 @@ overrides them. Change a pin by editing the agent here, or set effort for one se
 `/model`.
 
 `reviewer` is dispatched once per axis, so a single `/review-code` run costs three Opus
-reviews, not one. Cost is per completed task rather than per request, which is why
-`implementer` is pinned to sonnet at high rather than something cheaper. A worker that needs
-three attempts is not cheap.
+reviews, not one. It runs at high rather than xhigh because Opus 5.5 already thinks more per
+turn than Opus 5 did at the same level, and Anthropic reserves xhigh for gains you have
+measured. Cost is per completed task rather than per request, which is why `implementer` is
+pinned to sonnet at high rather than something cheaper. A worker that needs three attempts is
+not cheap.
 
-`scout` carries no `effort` field on purpose. Haiku 4.5 errors on it, and Claude Code catches
-the rejection, warns, and retries without it. Nothing crashes; every dispatch just pays for a
-round-trip it did not need.
+`critic` runs on Fable, the most capable model and twice Opus's price per token. It runs once
+per `/settle`, so the price matters least there, and a different model from the one that
+wrote the plan is a check in itself.
+
+Every agent pins `effort`, because a subagent on a different model from the session does not
+inherit the session's level. On Bedrock, Vertex, and Foundry, the `haiku` alias still
+resolves to Haiku 4.5, which rejects `effort`. Claude Code warns and retries `scout` without
+it, so nothing breaks, but each dispatch pays for an extra round-trip.
 
 ## Where things land
 
