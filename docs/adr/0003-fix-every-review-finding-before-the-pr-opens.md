@@ -25,7 +25,7 @@ large for that pass becomes a ticket. The PR body links that ticket under "Not i
 
 ## Consequences
 
-- An unattended run reaches a draft PR without waiting on the user.
+- An unattended run reaches an open PR without waiting on the user.
 - False positives get fixed along with real findings. The user reviews the fix commit in the
   PR rather than the finding.
 - Standards findings the user would have rejected land in the diff and need reverting by

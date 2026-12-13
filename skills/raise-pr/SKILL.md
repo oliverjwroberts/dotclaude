@@ -1,11 +1,11 @@
 ---
 name: raise-pr
-description: Write a pull request's title and body in the repo's own PR convention, and open it as a draft when asked to raise it. Use when the user asks to raise, open, or create a PR, draft a PR description, fill in a PR template, or asks what to put in the pull request body.
+description: Write a pull request's title and body in the repo's own PR convention, and open it ready for review when asked to raise it. Use when the user asks to raise, open, or create a PR, draft a PR description, fill in a PR template, or asks what to put in the pull request body.
 argument-hint: "[open] [branch] [base]"
 ---
 
-Write the title and body for a pull request covering the work on a branch. Open it as a draft
-only when the mode below says to.
+Write the title and body for a pull request covering the work on a branch. Open it only when
+the mode below says to.
 
 ## Pick the mode
 
@@ -21,8 +21,9 @@ session does not make this call Open.
 The branch is the one named in the argument, or the current branch when none is named. The
 base is the second branch named, or the repo's default branch.
 
-**Text mode never pushes and never runs `gh pr create`.** **Open mode stops at a draft PR.**
-It never marks the PR ready, requests reviewers, or merges. Those stay the user's call.
+**Text mode never pushes and never runs `gh pr create`.** **Open mode opens the PR ready for
+review, never as a draft.** It never requests reviewers beyond what the repo assigns on its
+own, and never merges. Merging stays the user's call.
 
 ## 1. Discover the convention
 
@@ -88,7 +89,7 @@ In Open mode:
 3. Write the body to a file in the scratch directory, `.scratch/` unless
    `docs/agents/dotclaude.md` names another.
 4. Run `git push -u origin <branch>`, then
-   `gh pr create --draft --base <base> --head <branch> --title "<title>" --body-file <file>`.
-5. When `gh pr create` fails, do not retry it without `--draft`. Say that the branch is
-   pushed and no PR exists, quote the error, and show the text.
-6. Show the PR URL, and say it is a draft that nobody has reviewed.
+   `gh pr create --base <base> --head <branch> --title "<title>" --body-file <file>`.
+5. When `gh pr create` fails, do not retry it. Say that the branch is pushed and no PR
+   exists, quote the error, and show the text.
+6. Show the PR URL, and say that no human has reviewed it yet.
