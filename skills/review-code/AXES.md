@@ -7,6 +7,11 @@ diff range and any spec path.
 
 Does this code do what it appears to be trying to do, under inputs nobody tested?
 
+When the brief carries verification commands, run each one first, in the worktree the brief
+names. A command that fails is the first finding, with its output quoted. A command you could
+not run is reported as not run, never as a pass. Give a long command a timeout that fits
+it, or run it in the background, rather than let the default timeout cut it off.
+
 - **Logic errors.** Off-by-one, inverted condition, wrong operator, a branch that cannot be
   reached.
 - **Edge cases.** Empty input, a single element, null or absent, zero, negative, the maximum.
@@ -66,7 +71,7 @@ Read the spec or ticket you were given. Report three things, quoting the line fo
 - Behaviour in the diff nobody asked for.
 - Requirements that look implemented but where the implementation looks wrong.
 
-Check the spec's own Verification section. Was it run, and does the diff make it pass?
+Check the spec's own Verification or How to verify section. Was it run, and does the diff make it pass?
 
 If no spec was supplied, report that and stop. Do not reconstruct one from the diff; a spec
 inferred from the code always agrees with the code.
