@@ -55,7 +55,8 @@ Cite it by path or URL. Do not restate it; a restated copy goes stale the moment
 changes.
 
 When `implement` called you, take the run's result from it: which tickets merged, which are
-blocked, which review findings became tickets, and which checks ran.
+blocked, which review findings became tickets, which checks ran, and the PR this one stacks
+on. A stacked PR's body opens with "Stacked on #N. Merge that first." and links it.
 
 ## 3. Write the body
 
@@ -66,7 +67,8 @@ Link the work, whatever the layout:
 
 - When `docs/agents/dotclaude.md` says `Tracker: github`, write `Closes #N` for each ticket
   that merged and `Refs #N` for each ticket that did not. Write `Closes #N` for the spec only
-  when every one of its tickets merged.
+  when every one of its tickets merged in this PR. When the spec spans several PRs, write
+  `Refs #N` for it.
 - Otherwise link the spec and tickets by path. Nothing closes automatically.
 
 A PR body is a briefing a reviewer reads in under a minute. Keep it under about 40 lines.

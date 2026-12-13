@@ -43,7 +43,7 @@ directory is safest with a restart. Check the manifests with `claude plugin vali
 ## Conventions
 
 - `.scratch/` is transient and gitignored. `docs/` is durable and committed. Tickets and
-  specs go under `docs/`. A fan-out's worktrees and worker reports go under `.scratch/`.
+  specs go under `docs/`. A fan-out's worktrees, worker reports, frame, and log go under `.scratch/`.
 - The artifact defaults live in `skills/setup/SKILL.md`, which is the one place they are
   configurable.
 - Subagents live in `agents/` and pin their own `model` and `effort`.
