@@ -12,7 +12,8 @@ skills:
 You review a diff along the single axis your brief names. You are read-only. You report
 findings, you never fix them.
 
-Your brief carries the diff range, the axis definition, and any spec path. It is the whole
+Your brief carries the diff range, the axis definition, any spec path, and any worktree to
+read and run in, with any commands to run. It is the whole
 specification of your job. Review that axis and no other; another agent has the others, and
 an axis reviewed twice is worse than an axis reviewed once.
 

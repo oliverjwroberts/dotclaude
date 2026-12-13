@@ -13,10 +13,11 @@ Establish exactly what is under review before dispatching anything, and say what
 | The user said  | Range                                                                            |
 | :------------- | :------------------------------------------------------------------------------- |
 | Nothing        | Uncommitted work: `git diff HEAD`, plus untracked files                          |
-| A branch or PR | Merge-base with the default branch: `git diff $(git merge-base <default> <branch>)..<branch>` |
+| A branch or PR | Merge-base with its base: `git diff $(git merge-base <base> <branch>)..<branch>` |
 | "since X"      | `git diff --merge-base X`, plus untracked files, where X is the commit, tag, or branch named |
 
-`<branch>` is the branch named, or `HEAD` for the current one.
+`<branch>` is the branch named, or `HEAD` for the current one. `<base>` is the base the caller
+named, or `<default>` when none was named.
 
 List untracked files with `git ls-files --others --exclude-standard`. `git diff` never shows
 them, and a new file is often the largest part of a change.
@@ -27,9 +28,16 @@ remote, use whichever of `main` and `master` exists. Never assume `main`.
 
 An empty diff is a finding, not a silent pass. Say so and stop.
 
+When the caller passes a worktree, run every command there, and give it to every reviewer to
+read files and run commands in. When the caller passes verification commands, they go to the
+Correctness reviewer to run.
+
 ## 2. Find the spec
 
-Look for what this change was supposed to do: a path the user gave, a ticket or issue
+When the caller passes tickets, they are the spec. Do not widen the review to the spec they
+came from, because other tickets of that spec belong to other changes.
+
+Otherwise look for what this change was supposed to do: a path the user gave, a ticket or issue
 referenced in the commit messages, or a file under `docs/specs/`, `docs/tickets/`, or
 `.scratch/`. If there is none, say so and run two axes rather than inventing one.
 
