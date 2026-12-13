@@ -90,8 +90,8 @@ in the body; two copies drift, and the skill is the one that gets maintained.
 - The `description` is what the delegating model routes on. Say what the agent does and when
   to send work to it.
 - Grant the narrowest `tools` that let it finish. Read-only agents get no `Edit` or `Write`.
-- Pin `model` and `effort` to the role. **Haiku 4.5 rejects `effort`**, so an agent on Haiku
-  must not carry that field.
+- Pin `model` and `effort` to the role. A subagent on a different model from the session
+  does not inherit the session's effort, so always set it.
 - The body is a system prompt. Write what the agent _is_ and how it reports, not a procedure
   for one task.
 - State the report format. A subagent's only output is its final message, and a dump is a

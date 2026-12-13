@@ -3,7 +3,7 @@ name: reviewer
 description: Reviews a diff along one named axis and reports findings without fixing anything. Use after a change is built, or when the user asks for a review of a branch, PR, or working-tree diff. Dispatched once per axis by the review-code skill.
 tools: Read, Grep, Glob, Bash
 model: opus
-effort: xhigh
+effort: high
 skills:
   - technical-writing
   - unslop
