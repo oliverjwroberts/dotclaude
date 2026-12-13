@@ -62,8 +62,8 @@ dependency's behaviour, what an API actually returns, go and find it. Do not ask
 something you could look up. For anything more than a quick grep, dispatch the `scout`
 subagent so the search does not fill this conversation.
 
-Do not block on it. A running lookup is an unsettled prerequisite, so only the questions
-downstream of it wait. Ask the rest of the frontier now.
+Finish every lookup the round needs before you ask it. A question asked while a lookup is
+still running can change once the answer lands, and the user then answers it twice.
 
 Read `CONTEXT.md` if the repo has one, and use the vocabulary already in it. Inventing a
 second name for a concept that already has one is how a design tree ends up with two
@@ -73,6 +73,7 @@ branches that are the same branch.
 
 - Give a recommendation on every question. "What do you think?" makes the user do your work.
   A wrong recommendation is still useful, because it is faster to correct than to originate.
+- Word each question so that "yes" accepts your recommendation.
 - Prefer a concrete choice to an open prompt. "A or B, and here is the tradeoff" beats "how
   should we handle X?"
 - Ask about the thing that would be most expensive to get wrong, first.
@@ -88,8 +89,9 @@ When the frontier is nearly empty and the shape of the answer is settled, send i
 and it costs nothing when there is nothing left to attack. Relay what came back; the critic
 proposes no fixes, so the choice of what to do about each objection is the user's.
 
-The session is done when the frontier is empty. Every branch has been visited and nothing
-silently assumed. Summarise what was decided.
+The session is done when the frontier is empty. Every branch has been visited, every fact
+looked up, and nothing silently assumed. A fact parked on an "unverified" list is an open
+branch. Summarise what was decided.
 
 Where a decision was genuinely contested, call the Skill tool with
 "oliverjwroberts-dotclaude:record-decision" before the alternative is forgotten. This is the
