@@ -25,7 +25,7 @@ another PR's code stacks on it. Every other PR branches from the starting branch
 Each PR builds on its own integration branch. The session creates each ticket's worktree with
 `git worktree add`, branched from its PR's integration branch tip when that ticket is
 dispatched, and merges the finished ticket back in. As soon as every ticket in a PR has
-merged or blocked, the session reviews the PR against its own tickets, fixes every finding,
+merged or blocked, the session reviews the PR against its own tickets, fixes its findings,
 and opens it. A stacked PR's integration branch is created from the PR below it once that PR
 is closed out.
 

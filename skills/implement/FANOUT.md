@@ -225,8 +225,8 @@ with `git worktree remove --force`, and a branch with `git branch -D`.
    - An ADR takes its number from the highest across the starting branch and every
      integration branch in the run.
    - `raise-pr` gets the branch and the base, the PR below it, which tickets merged, which
-     are blocked, which findings became tickets, which checks ran, and that the spec spans
-     several PRs when it does.
+     are blocked, which findings became tickets, which Standards judgement calls were left
+     unfixed, which checks ran, and that the spec spans several PRs when it does.
 5. When `raise-pr` returns, whether or not it opened a PR, append the `closed` line.
 6. `cd` back to the user's checkout.
 
