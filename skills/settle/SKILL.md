@@ -59,8 +59,9 @@ later round, not this one.
 
 When a frontier question needs a fact from the environment, the filesystem, the codebase, a
 dependency's behaviour, what an API actually returns, go and find it. Do not ask the user
-something you could look up. For anything more than a quick grep, dispatch the `scout`
-subagent so the search does not fill this conversation.
+something you could look up. When you expect a lookup to cross more than a handful of files,
+or once it already has, dispatch the `scout` subagent so the search does not fill this
+conversation.
 
 Finish every lookup the round needs before you ask it. A question asked while a lookup is
 still running can change once the answer lands, and the user then answers it twice.

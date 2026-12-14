@@ -23,7 +23,8 @@ a second bug wearing the first one's clothes.
 
 4. **Instrument and observe.** Add logging, run under a debugger, check the actual values.
    Confirm or kill the hypothesis. If it is dead, go back to step 3. Two dead hypotheses in a
-   row means widen the search. Dispatch `scout` over the call path.
+   row means widen the search to the whole call path. Dispatch `scout` to trace it when you
+   expect it to cross more than a handful of files, or once it already has.
 
 5. **Fix the cause, not the symptom.** Adding a guard, a retry, or a special case means saying
    explicitly why the underlying cause cannot be fixed instead.

@@ -50,8 +50,9 @@ this step. Its integration branches, one per PR, are the run's branches.
 
 - **Work in small, verifiable steps.** Each one leaves the repo working. Run the narrow check
   often; run the full suite once at the end.
-- **Find the seam before writing.** Dispatch `scout` to locate the modules this touches and
-  anything already doing something similar. Reuse beats new code. Say what you reused.
+- **Find the seam before writing.** Locate the modules this touches and anything already
+  doing something similar. Dispatch `scout` when you expect that search to cross more than a
+  handful of files, or once it already has. Reuse beats new code. Say what you reused.
 - **Design the interface first.** Name the data shape, the signatures, and the module boundary
   before writing a body. Where the design is contested or expensive to undo, send it to
   `critic` before you build.
@@ -77,8 +78,9 @@ When the work is restructuring rather than new behaviour, four extra rules bind:
 - **Get the safety net green first.** Existing tests, a characterisation test you write now, or
   a recorded before-and-after comparison. Record it passing _before_ touching anything. A
   restructure without this is a rewrite.
-- **Map the blast radius.** Dispatch `scout` for every caller, every test, and every document
-  that names what you are moving.
+- **Map the blast radius.** Find every caller, every test, and every document that names
+  what you are moving. Dispatch `scout` when you expect that search to cross more than a
+  handful of files, or once it already has.
 - **Never mix a behaviour change into a structural commit.** Find a bug mid-restructure, stop,
   note it, and decide separately whether to fix it.
 - **Migrate callers, then delete.** Add the new shape, move the callers, remove the old one.
