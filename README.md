@@ -51,6 +51,11 @@ or when `/implement` finishes work that came from a spec or a ticket. Asked only
 description, it returns the text. A fix that `/diagnose` hands to `/implement` stops at the
 commit. Merging the PR stays yours.
 
+After a long search, run `/retro`. It reads the session for the moments that cost time and
+proposes what would have prevented each: a check, a test, or a line of prose only when
+nothing can enforce it. A structure change becomes a ticket. It applies only the fixes you
+accept, and only in the current repo.
+
 ### Leaving it running
 
 A fan-out runs unattended once you approve its frame, but only if nothing stops to ask you.
@@ -126,6 +131,7 @@ The model never fires these; you type them.
 | Skill            | Does                                          |
 | :--------------- | :-------------------------------------------- |
 | `/setup`         | Sets a repo's artifact locations and tracker  |
+| `/retro`         | Turns a session's friction into a fix         |
 
 Anything user-invoked cannot be called by another skill, which is why the list is short.
 
