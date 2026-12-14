@@ -79,6 +79,9 @@ Never run `git add -A` without reading what it picks up first. Run `git status -
   finding worth raising, not something to quietly commit.
 - Unrelated work in progress that belongs in a different commit.
 
+To stage part of a file, save its `git diff` to a temporary file outside the repo, delete the
+hunks that belong to other commits, and run `git apply --cached --recount <file>`.
+
 ## 5. Write the messages
 
 Call the Skill tool with "oliverjwroberts-dotclaude:technical-writing". Then call the Skill
