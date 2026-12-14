@@ -43,8 +43,8 @@ Write down, and show the user:
 - **The ending.** Each PR is reviewed, fixed, and opened once all its tickets have merged or
   blocked. Then the done condition runs once on all the PRs merged together.
 
-Show the frame and wait for approval. This is the gate, and it is not optional. Approval
-covers the run up to the open PRs and nothing past it.
+Show the frame and wait for approval. Approval covers the run up to the open PRs and
+nothing past it.
 
 ## Record the run
 

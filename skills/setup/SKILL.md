@@ -46,14 +46,9 @@ fails later.
 **This file does not configure either.** Each agent's frontmatter in `agents/` is the only
 source of truth, and nothing reads a model or effort setting from the config. Never write one.
 
-Raise this section only if the user asks what the agents run on.
-
-| Agent         | Model  | Effort                                 |
-| :------------ | :----- | :------------------------------------- |
-| `implementer` | sonnet | high                                   |
-| `reviewer`    | opus   | xhigh                                  |
-| `scout`       | haiku  | _(none: Haiku 4.5 rejects this field)_ |
-| `critic`      | opus   | xhigh                                  |
+Raise this section only if the user asks what the agents run on. Then read the `model` and
+`effort` lines from each file in `agents/` under the plugin root, which is two levels above
+this skill's base directory, and show them as a table.
 
 To change a pin, edit `agents/<name>.md` in the dotclaude repo and push. That changes it
 everywhere, so it is a plugin decision rather than a per-repo one. For one session only, the
@@ -69,8 +64,8 @@ the user asks.
 
 - Change it for now with `/model`.
 - Change it for this project by setting `"model"` in `.claude/settings.json`.
-- `CLAUDE_CODE_SUBAGENT_MODEL` sets a default for subagents that do not pin their own; the
-  four here all do.
+- `CLAUDE_CODE_SUBAGENT_MODEL` sets a default for subagents that do not pin their own; every
+  agent in this plugin pins one.
 
 Offer to write the `.claude/settings.json` entry. Do not write it unasked.
 
