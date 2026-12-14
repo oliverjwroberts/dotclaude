@@ -47,5 +47,7 @@ directory is safest with a restart. Check the manifests with `claude plugin vali
 - The artifact defaults live in `skills/setup/SKILL.md`, which is the one place they are
   configurable.
 - Subagents live in `agents/` and pin their own `model` and `effort`.
+- Send the design of a new skill, or of a change to how a skill dispatches, merges, or resumes
+  work, to the `critic` agent before writing the files.
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org):
   `type(scope): subject`, imperative mood, under 72 characters.
