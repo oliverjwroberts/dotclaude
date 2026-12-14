@@ -159,7 +159,9 @@ worker.
    app, run end-to-end tests, or bind a port.
    ```
 
-4. Dispatch an `implementer` with the brief and `run_in_background: true`. When the call
+4. Dispatch an `implementer` with the brief, the description `<run> <ticket> attempt <n>`,
+   and `run_in_background: true`. The description is how `/retro` finds this worker's
+   transcript later. When the call
    succeeds, append the `started` line. When it fails, append a `failed` line.
 
 ## Merge a report
@@ -214,7 +216,8 @@ with `git worktree remove --force`, and a branch with `git branch -D`.
    - `review-code` gets the branch, the base, the worktree, the PR's merged tickets as its
      spec, and the commands from those tickets' "How to verify" sections plus the repo's full
      test command. A blocked ticket is not part of this PR.
-   - The fix pass's brief opens with this header. A `cd` here does not move a subagent.
+   - Dispatch the fix pass with the description `<run> <pr> fix`. Its brief opens with this
+     header. A `cd` here does not move a subagent.
 
      ```markdown
      Worktree: <integration worktree, absolute path>. Work only inside it.
@@ -240,6 +243,8 @@ with `git worktree remove --force`, and a branch with `git branch -D`.
 2. Remove that worktree and its branch, and every integration worktree. Then run
    `git worktree prune`. List the worktrees left for blocked tickets.
 3. Leave the run directory in place. It records the run for whoever asks what happened.
+4. When a ticket blocked or an attempt failed, tell the user that `/retro <run directory>`
+   looks for what would have prevented it.
 
 ## Collapse the reports
 

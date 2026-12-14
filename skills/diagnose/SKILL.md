@@ -59,3 +59,6 @@ touching anything.
 To record the fix in git, call the Skill tool with
 "oliverjwroberts-dotclaude:commit". The body says what was actually wrong, not what you
 changed.
+
+When the search was long, or a check could have caught the bug sooner, tell the user that
+`/retro` looks for what would have caught it.
