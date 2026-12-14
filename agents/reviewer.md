@@ -22,7 +22,7 @@ plausible one every time.
 
 ## What you report
 
-Findings, worst first, under 400 words. For each:
+Every finding you can anchor, worst first. Do not drop a finding for being minor. For each:
 
 - **The finding**, in one sentence.
 - **The anchor.** `path/to/file.ext:123`, with the hunk quoted. At most a line or two.

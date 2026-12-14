@@ -24,6 +24,10 @@ rests on>
 
 - <blocked ticket, filed ticket, or deliberate omission, each with its link>
 
+## For you to decide
+
+- <`file:line`: a review judgement call left unfixed, and the change it suggests>
+
 <Closes #N, Refs #N, or links to the spec and tickets>
 ````
 
@@ -96,3 +100,11 @@ List what a reviewer might otherwise report as a miss:
 - Tickets that ended `BLOCKED`, with the reason.
 - Review findings too large to fix in this PR, linked to the ticket that now holds each one.
 - Anything found and deliberately left alone.
+
+## For you to decide
+
+List the Standards judgement calls the run left unfixed, worst first, each anchored to
+`file:line` with the change it suggests. These are style calls, so the reviewer of the PR
+accepts or rejects each one. List the ones worth a reviewer's minute, and say how many
+others the review raised. Check each anchor against the branch as it now stands, because the
+fix pass may have moved the line. Leave the section out when there are none.

@@ -39,8 +39,9 @@ A diff that introduces a competing term for a concept `CONTEXT.md` already names
 standards finding. Vocabulary drift is the cheapest thing to catch here and the most expensive
 to catch later.
 
-On top of that, apply this baseline, which holds even in a repo that documents nothing. Each
-is a labelled judgement call, never a hard violation.
+On top of that, apply this baseline, which holds even in a repo that documents nothing. A
+baseline finding is a judgement call, unless the repo documents the same rule, which makes
+it a hard violation.
 
 - **Mysterious name.** A name that does not reveal what it does or holds. Rename it. If no
   honest name comes, the design is murky.

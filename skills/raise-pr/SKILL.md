@@ -37,7 +37,9 @@ Do this before writing anything. The repo's own convention always wins.
 | `git log -n 30 --format=%s` | The title convention, usually the commit convention |
 
 Fill a template heading for heading. Do not add headings of your own to it, and do not delete
-a heading you have nothing to say under; write "None" and move on.
+a heading you have nothing to say under; write "None" and move on. The one exception is a
+"For you to decide" section, added after the template's last heading when `implement` passes
+review judgement calls left unfixed.
 
 Say which convention you found and what you inferred it from.
 
@@ -55,8 +57,9 @@ Cite it by path or URL. Do not restate it; a restated copy goes stale the moment
 changes.
 
 When `implement` called you, take the run's result from it: which tickets merged, which are
-blocked, which review findings became tickets, which checks ran, and the PR this one stacks
-on. A stacked PR's body opens with "Stacked on #N. Merge that first." and links it.
+blocked, which review findings became tickets, which Standards judgement calls were left
+unfixed, which checks ran, and the PR this one stacks on. A stacked PR's body opens with
+"Stacked on #N. Merge that first." and links it.
 
 ## 3. Write the body
 
@@ -71,8 +74,8 @@ Link the work, whatever the layout:
   `Refs #N` for it.
 - Otherwise link the spec and tickets by path. Nothing closes automatically.
 
-A PR body is a briefing a reviewer reads in under a minute. Keep it under about 40 lines.
-Link logs, SHA lists, and metric tables rather than pasting them.
+A PR body is a briefing a reviewer reads in under a minute. Link logs, SHA lists, and metric
+tables rather than pasting them.
 
 Before drafting, call the Skill tool with "oliverjwroberts-dotclaude:technical-writing". When
 the draft is done, call the Skill tool with "oliverjwroberts-dotclaude:unslop".

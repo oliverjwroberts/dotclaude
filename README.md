@@ -26,7 +26,8 @@ it groups the tickets into PRs, gives each ticket its own worktree and subagent,
 each finished ticket onto its PR's integration branch. A large ticket gets a PR of its own,
 small tickets touching the same code share one, and a PR that needs another PR's code stacks
 on it. It ends by calling the rest of the chain itself, once per PR. `/review-code` runs three parallel
-axes over the diff, and every finding gets fixed. `/commit` discovers the repo's commit
+axes over the diff. Every finding gets fixed except Standards judgement calls, which the PR
+lists for you to decide. `/commit` discovers the repo's commit
 convention and splits the work into messages. `/raise-pr` pushes the branch and opens the PR
 ready for review, so the run ends with something to review. The review runs the spec's
 verification commands as well as reading the diff.

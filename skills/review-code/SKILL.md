@@ -55,7 +55,7 @@ which is the whole reason they are separate.
 
 ## 4. Report
 
-Three headings, in this order, each under 400 words:
+Three headings, in this order:
 
 ```markdown
 ## Correctness
