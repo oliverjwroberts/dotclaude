@@ -38,8 +38,10 @@ When the caller passes tickets, they are the spec. Do not widen the review to th
 came from, because other tickets of that spec belong to other changes.
 
 Otherwise look for what this change was supposed to do: a path the user gave, a ticket or issue
-referenced in the commit messages, or a file under `docs/specs/`, `docs/tickets/`, or
-`.scratch/`. If there is none, say so and run two axes rather than inventing one.
+referenced in the commit messages, or a file in the Specs, Tickets, or Scratch directory.
+Read those from `docs/agents/dotclaude.md` if it exists; the defaults are `docs/specs/`,
+`docs/tickets/`, and `.scratch/`. If there is none, say so and run two axes rather than
+inventing one.
 
 ## 3. Dispatch
 
