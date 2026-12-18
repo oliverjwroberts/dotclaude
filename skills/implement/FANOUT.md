@@ -33,6 +33,9 @@ Write down, and show the user:
   When they belong in separate PRs, propose a ticket for the shared piece that blocks them.
   Once the user approves the frame, file that ticket and add its number to their "Blocked by"
   lines.
+- **Shared resources.** The ports, databases, and container project names that the repo's
+  checks use, and the setting that gives each worker its own. For a check that cannot be split,
+  such as an end-to-end suite on fixed ports, give a command that runs it under a lock.
 - **Agent per ticket.** `implementer` for building, `scout` for pure investigation, `critic`
   for adversarial design work. Each agent file pins its own model, so pass no `model` when you
   dispatch. When the user names a model in this conversation, write it here as their choice and
@@ -164,8 +167,12 @@ worker.
    Branch: <run>-<ticket>-<attempt>
    Issue: #<N>, or none
    Report: <absolute path>/<ticket>-<attempt>.md
+   Environment: <this worker's settings from the frame's Shared resources, or none>
+   Locked check: <the lock command from the frame, or none>
    Run the repo's install step before building. Run narrow checks only. Do not start the
-   app, run end-to-end tests, or bind a port.
+   app, run end-to-end tests, or bind a port, except through the locked check when the
+   ticket's How to verify needs it. Run it in the background, because it may wait for the
+   lock, and leave nothing running after it.
    ```
 
 4. Dispatch an `implementer` with the brief, the description `<run> <ticket> attempt <n>`,
@@ -253,9 +260,13 @@ with `git worktree remove --force`, and a branch with `git branch -D`.
 
 1. Check the done condition on all the PRs together. Create a worktree on a new branch,
    `<run>-combined`, from the starting branch, and run the repo's install step in it. Merge
-   every PR that merged a ticket, lowest in each stack first. When a merge conflicts, run
-   `git -C <combined worktree> merge --abort`, report that the two PRs collide, and leave that PR out. Then run the
-   done condition's commands. Fix nothing.
+   every PR that merged a ticket, lowest in each stack first. When a merge conflicts only in
+   files that a repo command writes in full from other sources, such as a generated API client,
+   rerun that command and finish the merge with `git commit --no-edit`. A lockfile or a
+   migration does not count. Report that those two PRs will conflict on GitHub, and name the
+   command that resolves it. On any other conflict, run
+   `git -C <combined worktree> merge --abort`, report that the two PRs collide, and leave that
+   PR out. Then run the done condition's commands. Fix nothing else.
 2. Remove that worktree and its branch, and every integration worktree. Then run
    `git worktree prune`. List the worktrees left for blocked tickets.
 3. Leave the run directory in place. It records the run for whoever asks what happened.

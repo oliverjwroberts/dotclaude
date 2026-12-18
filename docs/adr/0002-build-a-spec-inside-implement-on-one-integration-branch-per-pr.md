@@ -70,7 +70,10 @@ worker from an earlier session counts as gone, and its ticket gets a fresh attem
   with no code to test it.
 - Each worktree needs the repo's own install step, because gitignored directories such as
   `node_modules` are absent.
-- Parallel workers can collide on ports and databases. They run narrow checks only. App-level
-  checks run once per PR, one PR at a time.
+- Parallel workers can collide on ports and databases. They run narrow checks, and reach a
+  check on shared ports only through a lock the frame names. App-level checks run once per PR,
+  one PR at a time.
+- The combined check regenerates files that conflict only because a command wrote them. GitHub
+  cannot, so the report names the PRs that will conflict there.
 - A merge conflict marks that ticket and its dependents `BLOCKED`. Independent tickets carry
   on, and the PR lists what is blocked.
