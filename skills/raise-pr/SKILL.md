@@ -77,8 +77,18 @@ Link the work, whatever the layout:
   `Refs #N` for it.
 - Otherwise link the spec and tickets by path. Nothing closes automatically.
 
-A PR body is a briefing a reviewer reads in under a minute. Link logs, SHA lists, and metric
-tables rather than pasting them.
+**Keep the body to 300 words**, code blocks included, with or without a template. It is a
+briefing, and the diff and the commit messages hold the detail. Describe the change as it
+stands now, for a reader who never saw the run. Leave out:
+
+- How the work got here: review rounds, earlier versions, bugs fixed before the PR opened, and
+  which commit fixed what.
+- Decisions the user has already settled, and names or behaviour the diff shows.
+- Sections that neither the layout nor the template has.
+
+Write the draft to a file and check its length with `wc -w`. Over 300, cut the least useful detail and count again.
+Never cut a check that failed or did not run, a one-way door, or a choice left for the user. Go
+over the limit only when those alone do not fit.
 
 Before drafting, call the Skill tool with "oliverjwroberts-dotclaude:technical-writing". When
 the draft is done, call the Skill tool with "oliverjwroberts-dotclaude:unslop".
@@ -107,10 +117,10 @@ In Open mode:
 
 1. Run `gh pr view <branch> --json number,url,state,body`. When the PR is not open, say so and
    stop.
-2. Edit the body it returned. Rewrite each statement the new commits made untrue, replace the
-   evidence with the checks the caller passed, remove each "For you to decide" item the user has
-   settled, and add anything else the caller passed. Leave the rest as it is, including text
-   someone else added.
+2. Edit the body it returned so that it describes the whole PR as it stands now. Replace what
+   the new commits made untrue, and the evidence with the checks the caller passed. Remove each
+   "For you to decide" item the user has settled. Never append an account of the update. Keep
+   text someone else added. The 300-word limit in section 3 applies to the result.
 3. Call the Skill tool with "oliverjwroberts-dotclaude:unslop" for the text you changed.
 4. Write the body to a file in the scratch directory, then run
    `gh pr edit <number> --body-file <file>`. Add `--title` only when the title no longer
