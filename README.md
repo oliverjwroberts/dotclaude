@@ -50,7 +50,9 @@ several places, hand it to `/implement`; otherwise fix it in place and review.
 `/commit` never pushes. `/raise-pr` pushes and opens a PR only when you ask it to raise one,
 or when `/implement` finishes work that came from a spec or a ticket. Asked only for a
 description, it returns the text. A fix that `/diagnose` hands to `/implement` stops at the
-commit. Merging the PR stays yours.
+commit, unless the branch has an open PR. When you ask for a change to a PR that `/raise-pr`
+opened, `/implement` pushes it to that PR and updates the description once the checks pass.
+Merging the PR stays yours.
 
 After a long search, run `/retro`. It reads the session for the moments that cost time and
 proposes what would have prevented each: a check, a test, or a line of prose only when
