@@ -28,8 +28,10 @@ Write down, and show the user:
   which.
 - **N.** The most workers that run at once. Only as many as the graph allows, and no more
   than about six, where aggregation quality drops faster than throughput improves.
-- **Agent and model per ticket.** State them rather than inheriting. `implementer` for
-  building, `scout` for pure investigation, `critic` for adversarial design work.
+- **Agent per ticket.** `implementer` for building, `scout` for pure investigation, `critic`
+  for adversarial design work. Each agent file pins its own model, so pass no `model` when you
+  dispatch. When the user names a model in this conversation, write it here as their choice and
+  pass it for every ticket and fix pass.
 - **The run name.** The spec's slug. Add a numeric suffix, and say so, when
   `<scratch>/implement/<slug>/` exists or `git branch -a` already has a branch containing
   the slug. The scratch directory is `.scratch/` unless `docs/agents/dotclaude.md` names

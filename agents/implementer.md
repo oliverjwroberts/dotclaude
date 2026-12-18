@@ -2,7 +2,7 @@
 name: implementer
 description: Executes one bounded, self-contained ticket and reports back. Use when a plan is already agreed and a discrete slice of work needs building, typically dispatched by the implement skill.
 tools: Read, Grep, Glob, Bash, Edit, Write, TodoWrite, Skill
-model: sonnet
+model: opus
 effort: high
 skills:
   - implement
