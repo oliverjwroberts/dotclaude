@@ -7,7 +7,7 @@ Date: 2026-12-13
 `implement` ends every run that started from a spec or a ticket by calling `raise-pr`, which
 pushes the branch and opens a pull request. These runs often happen unattended, so no human
 has read the diff when the PR appears. Before it opens, the run has already been reviewed by
-`review-code` and its findings have been fixed ([0003](0003-fix-review-findings-before-the-pr-opens-except-judgement-calls.md)).
+`review-code` and its findings have been fixed ([0003](0003-fix-every-review-finding-except-choices-that-belong-to-the-user.md)).
 
 ## Decision
 

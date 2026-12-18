@@ -54,8 +54,9 @@ To change a pin, edit `agents/<name>.md` in the dotclaude repo and push. That ch
 everywhere, so it is a plugin decision rather than a per-repo one. For one session only, the
 user runs `/effort`.
 
-`reviewer` is dispatched three times per review, once per axis, so its pin costs triple what
-the table suggests. `implementer` is the pin that moves the bill on parallel work.
+`reviewer` is dispatched once per axis, so a full review costs triple what the table suggests,
+and `implement` adds one more to check the fixes. `implementer` is the pin that moves the bill
+on parallel work.
 
 ## 4. The lead model
 

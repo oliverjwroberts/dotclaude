@@ -121,19 +121,27 @@ Then, in order:
    "oliverjwroberts-dotclaude:review-code" on the branch and its base. Pass the commands in
    the "How to verify" sections of the tickets in this change, and the repo's full test
    command, so the review runs them.
-3. **Fix the findings** in one `implementer` whose brief names the worktree and branch to
-   work in: every Correctness and Spec finding, and every Standards finding marked as a hard
-   violation. A Standards finding without that mark is a judgement call. Leave judgement
-   calls out of the brief and unfixed, for a human to accept or reject: in the PR when step
-   4 raises one, and otherwise in your report to the user. Do not call `implement` again for
-   it. A finding too large for one fix pass becomes a ticket in the format of
-   [TICKET.md](../split-tickets/TICKET.md), filed in the tracker.
-   Commit the fixes.
-4. **Raise the PR**, only when the work came from a spec or a ticket, the branch has commits
+3. **Fix the findings.** Note the head SHA. Then dispatch one `implementer` whose brief names
+   the worktree and branch to work in, and every finding except
+   the two kinds below. Do not call `implement` again for it. Commit the fixes.
+   - **A choice left for the user.** Leave out a Standards judgement call when its fix would
+     change what someone using the software sees or does, change an interface that existed
+     before this branch or that an unmerged ticket names, or go against the ticket. Decide this
+     yourself, before you write the brief. List these in the PR when step 5 raises one, and
+     otherwise in your report to the user. Fix every other judgement call and every hard
+     violation.
+   - **A finding too large for one fix pass.** It becomes a ticket in the format of
+     [TICKET.md](../split-tickets/TICKET.md), filed in the tracker.
+4. **Review the fixes.** When the fix pass changed code, call the Skill tool with
+   "oliverjwroberts-dotclaude:review-code" for the Correctness axis only, on the commits since
+   the SHA you noted, with the same commands. When it finds something, fix it in one more
+   `implementer` pass, then run the commands yourself on the final commit. Nothing reviews that
+   second pass, so the PR says so.
+5. **Raise the PR**, only when the work came from a spec or a ticket, the branch has commits
    ahead of its base, and the branch has no open PR. Call the Skill tool with
    "oliverjwroberts-dotclaude:raise-pr" and the argument `open <branch> <base>`. Pass it
-   which tickets merged, which are blocked, which findings became tickets, which Standards
-   judgement calls were left unfixed, and which checks ran.
+   which tickets merged, which are blocked, which findings became tickets, which choices were
+   left for the user, which checks ran, and whether a second fix pass went unreviewed.
 
 Some runs stop after step 1: a fix that `review-code` or `diagnose` asked for, and any run on
 a branch that already has an open PR. The skill that asked for the fix owns its review. Say
