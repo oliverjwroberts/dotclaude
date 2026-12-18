@@ -141,7 +141,7 @@ Addressable directly as `@agent-<name>`, or dispatched by the skills.
 
 | Agent         | Model / effort | Role                                                                        |
 | :------------ | :------------- | :-------------------------------------------------------------------------- |
-| `implementer` | sonnet / high  | Builds one ticket. Reports scope it deliberately left alone.                |
+| `implementer` | opus / high    | Builds one ticket. Reports scope it deliberately left alone.                |
 | `reviewer`    | opus / high    | Reviews one axis of a diff. Dispatched three times per review. Read-only.   |
 | `scout`       | haiku / medium | Read-only locator. Returns `file:line` and a conclusion, never a file dump. |
 | `critic`      | fable / high   | Attacks a plan for assumptions and failure modes. Proposes no fixes.        |
@@ -150,16 +150,15 @@ The discipline lives in the skills, not in these files. An agent definition hold
 skill cannot set: identity, tool grant, model and effort pins, and report format.
 
 These files are the only source of truth for model and effort. No skill and no config file
-overrides them. Change a pin by editing the agent here, or set effort for one session with
-`/effort`. The orchestrating session's model is not set by this plugin at all. Switch it with
+overrides them. A fan-out uses another model only when you name one. Change a pin by editing
+the agent here, or set effort for one session with `/effort`. The orchestrating session's model is not set by this plugin at all. Switch it with
 `/model`.
 
 `reviewer` is dispatched once per axis, so a single `/review-code` run costs three Opus
 reviews, not one. It runs at high rather than xhigh because Opus 5.5 already thinks more per
 turn than Opus 5 did at the same level, and Anthropic reserves xhigh for gains you have
 measured. Cost is per completed task rather than per request, which is why `implementer` is
-pinned to sonnet at high rather than something cheaper. A worker that needs three attempts is
-not cheap.
+pinned to opus rather than something cheaper. A worker that needs three attempts is not cheap.
 
 `critic` runs on Fable, the most capable model and twice Opus's price per token. It runs once
 per `/settle`, so the price matters least there, and a different model from the one that
