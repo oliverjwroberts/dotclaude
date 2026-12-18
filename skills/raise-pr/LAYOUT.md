@@ -1,24 +1,25 @@
 # The default PR layout
 
 Use this when the repo has no PR template. Drop any section with nothing in it rather than
-padding it.
+padding it. Every bullet is one sentence, two at most. The whole body fits in 300 words.
 
 ````markdown
 ## Summary
 
-<one or two sentences, then the smallest visual that makes the change clear>
+<one or two sentences, then one small visual or up to four bullets>
 
 ## Evidence
 
 - **Before:** <failing test, output, or screenshot>
   **After:** <passing test, output, or screenshot>
+- **Passed:** <every check that passed, on one line>
+- **Failed or not run:** <each such check, and why>
 
 ## Merge danger
 
-**Door:** <one-way or two-way>. <how reverting undoes it, or why it cannot, and what that
-rests on>
+**Door:** <one-way or two-way>. <one sentence: how reverting undoes it, or why it cannot>
 
-**Blast radius:** <one word>. <who or what the change touches, and what that rests on>
+**Blast radius:** <one word>. <one sentence: what it can break, and what that rests on>
 
 ## Not in this PR
 
@@ -59,18 +60,20 @@ A diff-sketch of a call tree looks like this:
 ```
 
 Show the whole block only when most of it is new or when the reviewer needs the exact target
-shape. One visual is usual and two is plenty. Use the vocabulary in `CONTEXT.md` if the repo
-has one.
+shape. Use one visual, of about 12 lines at most. Use the vocabulary in `CONTEXT.md` if the
+repo has one.
 
 ## Evidence
 
-Show that the change works, as a before and an after.
+Show that the change works, as a before and an after. Give the one or two results that prove
+it, not a list of every test. A check passes or it does not, so leave out test counts, SHAs,
+and reruns.
 
 - A screenshot is the strongest evidence for a visual change, when the environment can take
   one.
 - Otherwise use execution: the test that failed and now passes, named or sketched in
   pseudocode, or the command and its output.
-- When a second fix pass went unreviewed, say so.
+- When a second fix pass went unreviewed, say so under "Failed or not run".
 - Say plainly what you did not run. Where `/verify` was not run, say so. Never claim a check
   you did not run.
 
@@ -91,12 +94,12 @@ Each claim says what it rests on. In order of strength:
 3. You showed that the bad case cannot happen.
 4. You ran it.
 
-Name the one or two facts the claim depends on, and prove those. A blast-radius claim that
-only sounds right is worthless.
+Name the one fact the claim depends on, and prove it in the same sentence. A blast-radius
+claim that only sounds right is worthless.
 
 ## Not in this PR
 
-List what a reviewer might otherwise report as a miss:
+List what a reviewer might otherwise report as a miss, one line each:
 
 - Tickets that ended `BLOCKED`, with the reason.
 - Review findings too large to fix in this PR, linked to the ticket that now holds each one.
@@ -104,7 +107,7 @@ List what a reviewer might otherwise report as a miss:
 
 ## For you to decide
 
-List every choice the run left for the user, worst first, each anchored to `file:line` with
-the change it suggests. Say what that change would affect: behaviour, an interface, or the
-ticket. Check each anchor against the branch as it now stands, because the
-fix pass may have moved the line. Leave the section out when there are none.
+List every choice the run left for the user, worst first, one bullet each, anchored to
+`file:line` with the change it suggests. Say what that change would affect: behaviour, an
+interface, or the ticket. Check each anchor against the branch as it now stands, because the fix
+pass may have moved the line. Leave the section out when there are none.
