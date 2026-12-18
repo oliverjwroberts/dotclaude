@@ -45,7 +45,8 @@ it a hard violation.
 
 - **Mysterious name.** A name that does not reveal what it does or holds. Rename it. If no
   honest name comes, the design is murky.
-- **Duplicated code.** The same logic shape in more than one place in the diff. Extract it.
+- **Duplicated code.** The same logic shape in more than one place in the diff, or in the diff
+  and in code that was already there. Reuse the existing one, or extract it.
 - **Feature envy.** A function reaching into another object's data more than its own. Move it
   to the data.
 - **Data clumps.** The same few values always travelling together. Give them a type.

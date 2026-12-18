@@ -19,6 +19,11 @@ defines an interface another consumes, run in sequence. Everything else can run 
 
 Two tickets writing the same file in parallel is a merge conflict you chose to create. Do not.
 
+Before you settle the split, list what two or more tickets would each build or copy, such as a
+component, a helper, or a test fixture. Include existing code that several tickets need moved
+somewhere shared. Put each item in one ticket that blocks the others, and name it in their
+Interfaces sections. Parallel agents cannot see each other's work, so each would write its own.
+
 If the spec does not decompose cleanly, say so and go back to the user rather than inventing
 seams that are not there. One ticket is a valid answer.
 

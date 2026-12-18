@@ -28,6 +28,11 @@ Write down, and show the user:
   which.
 - **N.** The most workers that run at once. Only as many as the graph allows, and no more
   than about six, where aggregation quality drops faster than throughput improves.
+- **Shared code.** Anything two or more tickets would each build or copy, such as a component,
+  a helper, or a test fixture. Put those tickets in one PR with the shared piece built first.
+  When they belong in separate PRs, propose a ticket for the shared piece that blocks them.
+  Once the user approves the frame, file that ticket and add its number to their "Blocked by"
+  lines.
 - **Agent per ticket.** `implementer` for building, `scout` for pure investigation, `critic`
   for adversarial design work. Each agent file pins its own model, so pass no `model` when you
   dispatch. When the user names a model in this conversation, write it here as their choice and
