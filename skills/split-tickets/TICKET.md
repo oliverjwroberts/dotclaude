@@ -29,11 +29,15 @@ or an ADR by path rather than restating it.
 The things nearby this ticket must not touch. Be explicit. This list is what keeps a parallel
 ticket from colliding, and what stops a helpful agent from doubling the diff.
 
+Name behaviour and areas, not "work only in these files". When a file is off limits, say which
+parallel ticket changes it.
+
 ## Interfaces
 
 Any function signature, type, schema, or API shape another ticket depends on. Write it out
 exactly. If this ticket defines something a later one consumes, that is the contract, and it
-is not the agent's to change.
+is not the agent's to change. Name the shared code this ticket reuses, and the ticket that
+builds it.
 
 ## How to verify
 

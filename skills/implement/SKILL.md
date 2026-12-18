@@ -95,6 +95,11 @@ The ticket's non-scope is binding. When you find something outside it that matte
 missing test, a bad abstraction, **report it, do not fix it**. Widening scope is the most
 expensive thing you can do here, because whoever wrote the ticket planned around its edges.
 
+Moving existing code somewhere shared, so that the ticket can reuse it, is in scope. The
+exception is a fan-out worker whose ticket does not let it change that code. A move there can
+break a ticket running beside it, so copy the code instead and report it under Out of scope as
+`Copied: <from> to <to>`. The fix pass removes the copy once no worker is running.
+
 Stop and report rather than guessing when the ticket contradicts the code, a named file does
 not exist, or verification cannot pass for a reason outside your scope.
 
@@ -122,7 +127,7 @@ Then, in order:
    the "How to verify" sections of the tickets in this change, and the repo's full test
    command, so the review runs them.
 3. **Fix the findings.** Note the head SHA. Then dispatch one `implementer` whose brief names
-   the worktree and branch to work in, and every finding except
+   the worktree and branch to work in, every copy a worker reported, and every finding except
    the two kinds below. Do not call `implement` again for it. Commit the fixes.
    - **A choice left for the user.** Leave out a Standards judgement call when its fix would
      change what someone using the software sees or does, change an interface that existed
