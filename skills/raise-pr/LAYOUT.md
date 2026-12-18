@@ -26,7 +26,7 @@ rests on>
 
 ## For you to decide
 
-- <`file:line`: a review judgement call left unfixed, and the change it suggests>
+- <`file:line`: a choice the review left for you, the change it suggests, and what it affects>
 
 <Closes #N, Refs #N, or links to the spec and tickets>
 ````
@@ -70,6 +70,7 @@ Show that the change works, as a before and an after.
   one.
 - Otherwise use execution: the test that failed and now passes, named or sketched in
   pseudocode, or the command and its output.
+- When a second fix pass went unreviewed, say so.
 - Say plainly what you did not run. Where `/verify` was not run, say so. Never claim a check
   you did not run.
 
@@ -103,8 +104,7 @@ List what a reviewer might otherwise report as a miss:
 
 ## For you to decide
 
-List the Standards judgement calls the run left unfixed, worst first, each anchored to
-`file:line` with the change it suggests. These are style calls, so the reviewer of the PR
-accepts or rejects each one. List the ones worth a reviewer's minute, and say how many
-others the review raised. Check each anchor against the branch as it now stands, because the
+List every choice the run left for the user, worst first, each anchored to `file:line` with
+the change it suggests. Say what that change would affect: behaviour, an interface, or the
+ticket. Check each anchor against the branch as it now stands, because the
 fix pass may have moved the line. Leave the section out when there are none.

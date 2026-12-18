@@ -57,6 +57,8 @@ Git records which branches exist and which tickets merged. The run directory,
   approves, and never edit it.
 - `log.md`: one line per event. Append only. Never edit or delete a line.
 - `<ticket>-<attempt>.md`: each worker's report.
+- `<pr>-review.md`: what the close-out review found, and what happened to each finding.
+- `<pr>-fix-<n>.md`: each fix pass's report.
 
 ```markdown
 <YYYY-MM-DD HH:MM> prepared <pr>
@@ -218,20 +220,27 @@ with `git worktree remove --force`, and a branch with `git branch -D`.
    - `review-code` gets the branch, the base, the worktree, the PR's merged tickets as its
      spec, and the commands from those tickets' "How to verify" sections plus the repo's full
      test command. A blocked ticket is not part of this PR.
-   - Dispatch the fix pass with the description `<run> <pr> fix`. Its brief opens with this
+   - Before the fix pass, write `<pr>-review.md`: the SHA the review covered, the findings
+     going to the fix pass, the choices left for the user, and the URL of each ticket filed.
+     When a restarted close-out finds that file, do not review or file again. With no
+     `<pr>-fix-1.md`, dispatch the fix pass and tell it to check the commits since that SHA for
+     work already done. With `<pr>-fix-1.md`, go on to "Review the fixes" from that SHA. With
+     `<pr>-fix-2.md`, run the commands on the final commit and raise the PR.
+   - Dispatch each fix pass with the description `<run> <pr> fix <n>`. Its brief opens with this
      header. A `cd` here does not move a subagent.
 
      ```markdown
      Worktree: <integration worktree, absolute path>. Work only inside it.
      Branch: <run>-<pr>
-     Report: <absolute path to the run directory>/<pr>-fix.md
+     Report: <absolute path to the run directory>/<pr>-fix-<n>.md
      No other worker is running. Run any check you need, the app included.
      ```
    - An ADR takes its number from the highest across the starting branch and every
      integration branch in the run.
    - `raise-pr` gets the branch and the base, the PR below it, which tickets merged, which
-     are blocked, which findings became tickets, which Standards judgement calls were left
-     unfixed, which checks ran, and that the spec spans several PRs when it does.
+     are blocked, which findings became tickets, which choices were left for the
+     user, which checks ran, whether a second fix pass went unreviewed, and that the spec spans
+     several PRs when it does.
 5. When `raise-pr` returns, whether or not it opened a PR, append the `closed` line.
 6. `cd` back to the user's checkout.
 

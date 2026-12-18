@@ -26,8 +26,9 @@ it groups the tickets into PRs, gives each ticket its own worktree and subagent,
 each finished ticket onto its PR's integration branch. A large ticket gets a PR of its own,
 small tickets touching the same code share one, and a PR that needs another PR's code stacks
 on it. It ends by calling the rest of the chain itself, once per PR. `/review-code` runs three parallel
-axes over the diff. Every finding gets fixed except Standards judgement calls, which the PR
-lists for you to decide. `/commit` discovers the repo's commit
+axes over the diff. Every finding gets fixed, and one more reviewer checks the fixes. The PR
+lists for you to decide only the Standards judgement calls that would change behaviour, change
+an existing interface, or go against the ticket. `/commit` discovers the repo's commit
 convention and splits the work into messages. `/raise-pr` pushes the branch and opens the PR
 ready for review, so the run ends with something to review. The review runs the spec's
 verification commands as well as reading the diff.
@@ -142,7 +143,7 @@ Addressable directly as `@agent-<name>`, or dispatched by the skills.
 | Agent         | Model / effort | Role                                                                        |
 | :------------ | :------------- | :-------------------------------------------------------------------------- |
 | `implementer` | opus / high    | Builds one ticket. Reports scope it deliberately left alone.                |
-| `reviewer`    | opus / high    | Reviews one axis of a diff. Dispatched three times per review. Read-only.   |
+| `reviewer`    | opus / high    | Reviews one axis of a diff. Dispatched once per axis. Read-only.            |
 | `scout`       | haiku / medium | Read-only locator. Returns `file:line` and a conclusion, never a file dump. |
 | `critic`      | fable / high   | Attacks a plan for assumptions and failure modes. Proposes no fixes.        |
 
@@ -155,8 +156,8 @@ the agent here, or set effort for one session with `/effort`. The orchestrating 
 `/model`.
 
 `reviewer` is dispatched once per axis, so a single `/review-code` run costs three Opus
-reviews, not one. It runs at high rather than xhigh because Opus 5.5 already thinks more per
-turn than Opus 5 did at the same level, and Anthropic reserves xhigh for gains you have
+reviews, not one. `/implement` adds a fourth to check the fixes. It runs at high rather than
+xhigh because Opus 5.5 already thinks more per turn than Opus 5 did at the same level, and Anthropic reserves xhigh for gains you have
 measured. Cost is per completed task rather than per request, which is why `implementer` is
 pinned to opus rather than something cheaper. A worker that needs three attempts is not cheap.
 

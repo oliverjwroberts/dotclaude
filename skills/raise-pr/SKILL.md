@@ -39,7 +39,7 @@ Do this before writing anything. The repo's own convention always wins.
 Fill a template heading for heading. Do not add headings of your own to it, and do not delete
 a heading you have nothing to say under; write "None" and move on. The one exception is a
 "For you to decide" section, added after the template's last heading when `implement` passes
-review judgement calls left unfixed.
+choices left for the user.
 
 Say which convention you found and what you inferred it from.
 
@@ -57,8 +57,9 @@ Cite it by path or URL. Do not restate it; a restated copy goes stale the moment
 changes.
 
 When `implement` called you, take the run's result from it: which tickets merged, which are
-blocked, which review findings became tickets, which Standards judgement calls were left
-unfixed, which checks ran, and the PR this one stacks on. A stacked PR's body opens with
+blocked, which review findings became tickets, which choices were left for the
+user, which checks ran, whether a second fix pass went unreviewed, and the PR this one stacks
+on. A stacked PR's body opens with
 "Stacked on #N. Merge that first." and links it.
 
 ## 3. Write the body

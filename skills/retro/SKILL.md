@@ -31,7 +31,7 @@ conversation holds a summary, and a summary drops exactly the friction you are l
 
 For a fan-out run, the sessions that drove it are the transcripts in the same project
 directory that mention the run directory's path. Their subagents include the reviewers and
-the fix pass, described `<run> <pr> fix`. Each worker is described
+the fix passes, described `<run> <pr> fix <n>`. Each worker is described
 `<run> <ticket> attempt <n>`. Read first the attempts with a `failed` or `blocked` line in
 `log.md`, and the tickets that needed a second attempt.
 
