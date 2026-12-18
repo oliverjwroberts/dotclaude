@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Build the work described by a ticket, a batch of tickets, or a spec, in this session or across dispatched subagents, and end with a PR ready for review. Use when a plan is agreed and it is time to write the code, when the user says to build it, implement it, ship it, or hand it to agents, or when tickets exist and need executing.
+description: Build the work described by a ticket, a batch of tickets, or a spec, in this session or across dispatched subagents, and end with a PR ready for review. Use when a plan is agreed and it is time to write the code, when the user says to build it, implement it, ship it, or hand it to agents, when tickets exist and need executing, or when the user asks for a change to a pull request that is already open.
 ---
 
 Build exactly what the ticket or spec describes, and nothing else.
@@ -35,6 +35,7 @@ Given a spec with no tickets and more than one piece of work in it, call the Ski
 | One ticket, small                      | Build it here                            |
 | One ticket, large or well isolated     | Dispatch one `implementer`               |
 | A spec with tickets, or several tickets | Read [FANOUT.md](FANOUT.md) and follow it |
+| A change to a PR that is already open  | Read [FOLLOWUP.md](FOLLOWUP.md) and follow it instead of section 4 |
 | A batch that stopped, or a todo item naming a fan-out run | Read the Resume section of [FANOUT.md](FANOUT.md) |
 
 **Gate before dispatching more than one subagent.** Show the frame in FANOUT.md and wait for
@@ -148,6 +149,5 @@ Then, in order:
    which tickets merged, which are blocked, which findings became tickets, which choices were
    left for the user, which checks ran, and whether a second fix pass went unreviewed.
 
-Some runs stop after step 1: a fix that `review-code` or `diagnose` asked for, and any run on
-a branch that already has an open PR. The skill that asked for the fix owns its review. Say
-that nothing has been pushed, and that `git push` updates an existing PR.
+A fix that `review-code` or `diagnose` asked for, on a branch with no open PR, stops after
+step 1. The skill that asked for the fix owns its review. Say that nothing has been pushed.

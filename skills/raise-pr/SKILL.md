@@ -1,7 +1,7 @@
 ---
 name: raise-pr
 description: Write a pull request's title and body in the repo's own PR convention, and open it ready for review when asked to raise it. Use when the user asks to raise, open, or create a PR, draft a PR description, fill in a PR template, or asks what to put in the pull request body.
-argument-hint: "[open] [branch] [base]"
+argument-hint: "[open|update] [branch] [base]"
 ---
 
 Write the title and body for a pull request covering the work on a branch. Open it only when
@@ -13,6 +13,7 @@ the mode below says to.
 | :------------------------------------------------------------------- | :--- |
 | The argument is `open`                                               | Open |
 | The user typed `/raise-pr`, or asked in this message to raise, open, or create a PR | Open |
+| The argument is `update`                                             | Update |
 | Anything else, such as "write the PR description"                    | Text |
 
 Decide from the argument and the current message only. An earlier run of `implement` in this
@@ -23,7 +24,8 @@ base is the second branch named, or the repo's default branch.
 
 **Text mode never pushes and never runs `gh pr create`.** **Open mode opens the PR ready for
 review, never as a draft.** It never requests reviewers beyond what the repo assigns on its
-own, and never merges. Merging stays the user's call.
+own, and never merges. Merging stays the user's call. **Update mode edits the body of a PR that
+is already open, and never pushes.** For Update mode, skip to section 5.
 
 ## 1. Discover the convention
 
@@ -91,7 +93,8 @@ In Open mode:
 1. Check that `git remote get-url origin` points at GitHub and that `gh auth status`
    succeeds. If either fails, fall back to Text mode and say which check failed.
 2. Run `gh pr view <branch> --json url,state`. If an open PR already exists for the branch,
-   do not create another and do not edit it. Show the text and the existing URL.
+   do not create another and do not edit it. Show the text and the existing URL. Only Update
+   mode changes an existing PR.
 3. Write the body to a file in the scratch directory, `.scratch/` unless
    `docs/agents/dotclaude.md` names another.
 4. Run `git push -u origin <branch>`, then
@@ -99,3 +102,17 @@ In Open mode:
 5. When `gh pr create` fails, do not retry it. Say that the branch is pushed and no PR
    exists, quote the error, and show the text.
 6. Show the PR URL, and say that no human has reviewed it yet.
+
+## 5. Update an open PR
+
+1. Run `gh pr view <branch> --json number,url,state,body`. When the PR is not open, say so and
+   stop.
+2. Edit the body it returned. Rewrite each statement the new commits made untrue, replace the
+   evidence with the checks the caller passed, remove each "For you to decide" item the user has
+   settled, and add anything else the caller passed. Leave the rest as it is, including text
+   someone else added.
+3. Call the Skill tool with "oliverjwroberts-dotclaude:unslop" for the text you changed.
+4. Write the body to a file in the scratch directory, then run
+   `gh pr edit <number> --body-file <file>`. Add `--title` only when the title no longer
+   describes the change.
+5. Show the PR URL and say what you changed in the body.

@@ -8,7 +8,8 @@ change.
 
 **This skill stops at the commit.** It never pushes and never opens a pull request. Pushing is
 outward-facing and hard to unwind. That step belongs to "oliverjwroberts-dotclaude:raise-pr",
-which runs only when the user or `implement` asks for it.
+which runs only when the user or `implement` asks for it, and to `implement` for a pull request
+that is already open.
 
 Inside a worktree that `implement` dispatched you into, commit only that ticket's work, and
 only in that worktree.
