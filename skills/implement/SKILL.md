@@ -56,8 +56,11 @@ this step. Its integration branches, one per PR, are the run's branches.
 - **Design the interface first.** Name the data shape, the signatures, and the module boundary
   before writing a body. Where the design is contested or expensive to undo, send it to
   `critic` before you build.
-- **Match the surrounding code.** Its naming, comment density, error handling, and idioms are
-  the spec for style.
+- **Match the surrounding code.** Its naming, error handling, and idioms are the spec for
+  style.
+- **Comment only what the code cannot show.** That is a reason, a constraint, or a quirk of a
+  dependency. Name another file or a document only when the two must change together. Where the
+  repo documents a comment rule, or gives every similar declaration a doc comment, do the same.
 - **Test-first where the repo has a suite and the change is testable.** Write the failing test,
   then the code. Where there is no harness, or the change is not unit-testable, say so and
   state how you verified it instead. Do not claim a discipline you did not follow.
