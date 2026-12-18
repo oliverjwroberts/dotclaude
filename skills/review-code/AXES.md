@@ -59,6 +59,9 @@ it a hard violation.
 - **Speculative generality.** Abstraction or parameters for needs nothing has. Delete it.
 - **Message chains.** Long `a.b().c().d()` navigation. Hide the walk behind one method.
 - **Middle man.** A layer that mostly delegates onward. Cut it out.
+- **Needless comment.** A comment this diff wrote that restates the code, or that names a file
+  or document with no need for the two to change together. Delete it. Do not report a missing
+  comment unless the repo documents a rule that requires one.
 
 Mark each finding as a hard violation of a documented standard or a judgement call.
 
