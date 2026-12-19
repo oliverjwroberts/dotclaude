@@ -47,6 +47,8 @@ sentence it supports. Keep only the calls, files, and boundaries the reviewer ne
 | UI structure | A component tree, with the state and module boundaries that matter |
 | File responsibility or a broad refactor | A shallow file tree with a comment per entry |
 | Interaction between components | A Mermaid sequence diagram |
+| States and the moves between them | A Mermaid state diagram |
+| A data model or schema | A Mermaid entity-relationship diagram of the changed tables and columns only |
 | A change to a shape that already exists | A `diff` block of that shape: the tree, the call stack, or the control flow |
 
 A diff-sketch of a call tree looks like this:
@@ -60,8 +62,8 @@ A diff-sketch of a call tree looks like this:
 ```
 
 Show the whole block only when most of it is new or when the reviewer needs the exact target
-shape. Use one visual, of about 12 lines at most. Use the vocabulary in `CONTEXT.md` if the
-repo has one.
+shape. Use one visual, of about 12 lines at most. It replaces the prose that would say the same
+thing. Use the vocabulary in `CONTEXT.md` if the repo has one.
 
 ## Evidence
 
