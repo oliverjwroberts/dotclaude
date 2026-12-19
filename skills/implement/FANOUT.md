@@ -251,8 +251,8 @@ with `git worktree remove --force`, and a branch with `git branch -D`.
      integration branch in the run.
    - `raise-pr` gets the branch and the base, the PR below it, which tickets merged, which
      are blocked, which findings became tickets, which choices were left for the
-     user, which checks ran, whether a second fix pass went unreviewed, and that the spec spans
-     several PRs when it does.
+     user, what was left out of scope, which checks ran, whether a second fix pass went
+     unreviewed, and that the spec spans several PRs when it does.
 5. When `raise-pr` returns, whether or not it opened a PR, append the `closed` line.
 6. `cd` back to the user's checkout.
 
@@ -283,7 +283,8 @@ Normalise every ticket to one status:
 | `ISSUES`  | Merged, but something needs attention.    |
 | `BLOCKED` | Not merged. The work is not done.         |
 
-Then report:
+Then report in the format below, which replaces the one in section 5 of `SKILL.md`. Section 5's
+other rules still apply.
 
 ```markdown
 ## Result

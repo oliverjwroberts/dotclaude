@@ -60,8 +60,8 @@ changes.
 
 When `implement` called you, take the run's result from it: which tickets merged, which are
 blocked, which review findings became tickets, which choices were left for the
-user, which checks ran, whether a second fix pass went unreviewed, and the PR this one stacks
-on. A stacked PR's body opens with
+user, what was left out of scope, which checks ran, whether a second fix pass went unreviewed,
+and the PR this one stacks on. A stacked PR's body opens with
 "Stacked on #N. Merge that first." and links it.
 
 ## 3. Write the body
