@@ -71,8 +71,8 @@ Show that the change works, as a before and an after. Give the one or two result
 it, not a list of every test. A check passes or it does not, so leave out test counts, SHAs,
 and reruns.
 
-- A screenshot is the strongest evidence for a visual change, when the environment can take
-  one.
+- Screenshots are the strongest evidence for a visual change. Put the before and the after side
+  by side in a two-column table. With only an after, show that.
 - Otherwise use execution: the test that failed and now passes, named or sketched in
   pseudocode, or the command and its output.
 - When a second fix pass went unreviewed, say so under "Failed or not run".

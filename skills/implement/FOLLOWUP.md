@@ -36,7 +36,9 @@ Ask before you push when any of these holds:
    and report it.
 7. Call the Skill tool with "oliverjwroberts-dotclaude:raise-pr" and the argument
    `update <branch>`. Pass it what changed, which checks ran, which findings were left for the
-   user, and whether a second fix pass went unreviewed.
+   user, and whether a second fix pass went unreviewed. When the change alters something the
+   user can see, and you can run the app and take a screenshot, capture the view on the final
+   commit first. Save it in the scratch directory of the user's checkout, and pass its path.
 8. Run `gh pr list --base <branch>`. When PRs stack on this one, name them and ask once whether
    to merge the change up into them and push.
 9. Remove any worktree you created in step 2.

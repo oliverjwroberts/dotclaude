@@ -229,6 +229,8 @@ with `git worktree remove --force`, and a branch with `git branch -D`.
      the base, and say in the PR body that it needs a rebase.
    - Where the change has something you can run, call the Skill tool with "run" before the
      review.
+   - When section 4 asks for a screenshot of the final commit, save it in the run directory. A
+     fan-out has no "before" screenshot.
    - `review-code` gets the branch, the base, the worktree, the PR's merged tickets as its
      spec, and the commands from those tickets' "How to verify" sections plus the repo's full
      test command. A blocked ticket is not part of this PR.
@@ -252,7 +254,7 @@ with `git worktree remove --force`, and a branch with `git branch -D`.
    - `raise-pr` gets the branch and the base, the PR below it, which tickets merged, which
      are blocked, which findings became tickets, which choices were left for the
      user, what was left out of scope, which checks ran, whether a second fix pass went
-     unreviewed, and that the spec spans several PRs when it does.
+     unreviewed, the path of each screenshot, and that the spec spans several PRs when it does.
 5. When `raise-pr` returns, whether or not it opened a PR, append the `closed` line.
 6. `cd` back to the user's checkout.
 
