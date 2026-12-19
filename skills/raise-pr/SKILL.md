@@ -61,7 +61,7 @@ changes.
 When `implement` called you, take the run's result from it: which tickets merged, which are
 blocked, which review findings became tickets, which choices were left for the
 user, what was left out of scope, which checks ran, whether a second fix pass went unreviewed,
-and the PR this one stacks on. A stacked PR's body opens with
+the path of each screenshot, and the PR this one stacks on. A stacked PR's body opens with
 "Stacked on #N. Merge that first." and links it.
 
 ## 3. Write the body
@@ -95,8 +95,9 @@ the draft is done, call the Skill tool with "oliverjwroberts-dotclaude:unslop".
 
 ## 4. Hand it back
 
-In Text mode, show the title and the body in one fenced block, ready to paste. Say plainly
-that nothing has been pushed and no pull request has been opened.
+In Text mode, show the title and the body in one fenced block, ready to paste. List the path of
+each screenshot below it. Say plainly that nothing has been pushed and no pull request has been
+opened.
 
 In Open mode:
 
@@ -111,7 +112,8 @@ In Open mode:
    `gh pr create --base <base> --head <branch> --title "<title>" --body-file <file>`.
 5. When `gh pr create` fails, do not retry it. Say that the branch is pushed and no PR
    exists, quote the error, and show the text.
-6. Show the PR URL, and say that no human has reviewed it yet.
+6. Add the screenshots, as section 6 says.
+7. Show the PR URL, and say that no human has reviewed it yet.
 
 ## 5. Update an open PR
 
@@ -119,10 +121,30 @@ In Open mode:
    stop.
 2. Edit the body it returned so that it describes the whole PR as it stands now. Replace what
    the new commits made untrue, and the evidence with the checks the caller passed. Remove each
-   "For you to decide" item the user has settled. Never append an account of the update. Keep
-   text someone else added. The 300-word limit in section 3 applies to the result.
+   "For you to decide" item the user has settled. Remove an "after" screenshot the new commits
+   made untrue, and keep the "before". Never append an account of the update. Keep text someone
+   else added. The 300-word limit in section 3 applies to the result.
 3. Call the Skill tool with "oliverjwroberts-dotclaude:unslop" for the text you changed.
 4. Write the body to a file in the scratch directory, then run
    `gh pr edit <number> --body-file <file>`. Add `--title` only when the title no longer
    describes the change.
-5. Show the PR URL and say what you changed in the body.
+5. Add the screenshots, as section 6 says.
+6. Show the PR URL and say what you changed in the body.
+
+## 6. Add screenshots
+
+Do this only when the caller passed screenshots, or this session took them, of a change the PR
+makes. Add them after the PR exists, so that a failed upload cannot stop it from opening.
+
+**Never upload a screenshot that shows a secret or a real person's data.** An upload cannot be
+undone. Look at each image before you upload it.
+
+1. Copy the body file to a second file. In the copy, reference each image by its absolute path,
+   `![<what it shows>](<path>)`, where the layout or the template shows evidence. When a
+   template has no place for evidence, skip this section and give the user the paths.
+2. Run `gh pr edit <number> --body-file <second file> --attach <path>`, with one `--attach` per
+   image. `gh` uploads each image and replaces its path in the body with the URL.
+3. When that command fails, run `gh pr edit <number> --body-file <first file>`, because a
+   partial failure leaves a local path in the PR. Quote the error, and give the user the paths.
+
+Never commit an image to the repo to show it in a PR.

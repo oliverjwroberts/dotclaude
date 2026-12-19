@@ -57,6 +57,10 @@ this step. Its integration branches, one per PR, are the run's branches.
 - **Design the interface first.** Name the data shape, the signatures, and the module boundary
   before writing a body. Where the design is contested or expensive to undo, send it to
   `critic` before you build.
+- **Capture a visible change.** When the change alters something the user can see, and you can
+  run the app and take a screenshot, capture the view before the first edit or dispatch. Save it
+  in the scratch directory, `.scratch/` unless `docs/agents/dotclaude.md` names another, and
+  never commit it. Subagents, fan-outs, and follow-ups skip this step.
 - **Match the surrounding code.** Its naming, error handling, and idioms are the spec for
   style.
 - **Comment only what the code cannot show.** That is a reason, a constraint, or a quirk of a
@@ -145,7 +149,9 @@ Then, in order:
    "oliverjwroberts-dotclaude:raise-pr" and the argument `open <branch> <base>`. Pass it
    which tickets merged, which are blocked, which findings became tickets, which choices were
    left for the user, what was left out of scope, which checks ran, and whether a second fix
-   pass went unreviewed.
+   pass went unreviewed. When the change alters something the user can see, and you can run the
+   app and take a screenshot, capture the view on the final commit first. Pass the path of each
+   screenshot.
 
 A fix that `review-code` or `diagnose` asked for, on a branch with no open PR, stops after
 step 1. The skill that asked for the fix owns its review. Say that nothing has been pushed.
