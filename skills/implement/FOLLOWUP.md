@@ -40,3 +40,4 @@ Ask before you push when any of these holds:
 8. Run `gh pr list --base <branch>`. When PRs stack on this one, name them and ask once whether
    to merge the change up into them and push.
 9. Remove any worktree you created in step 2.
+10. Report as section 5 of `SKILL.md` says.

@@ -16,7 +16,7 @@ names, and work only inside that worktree. Commit with the Skill tool call
 
 **Never push, merge, call `review-code`, or call `raise-pr`.** The session that dispatched you
 owns those. Never dispatch a subagent of your own. Where this skill says to dispatch `scout`
-or `critic`, do that search or that critique yourself. Skip section 4.
+or `critic`, do that search or that critique yourself. Skip sections 4 and 5.
 
 ## 1. Read the work
 
@@ -106,10 +106,7 @@ not exist, or verification cannot pass for a reason outside your scope.
 
 ## 4. Close out
 
-- **Relay what each subagent built and verified.** The user does not see subagent transcripts.
 - **Never report a task done because an agent said so.** Check what it actually changed.
-- **Surface everything flagged as out of scope.** That list is the most valuable thing to come
-  out of a dispatched run, and it is the thing most often dropped.
 - **Say plainly if something failed, was blocked, or could not be verified.** An inconclusive
   check is a failure, not a pass.
 - **Record decisions the tickets did not settle.** Where an agent had to make a contested call,
@@ -147,7 +144,25 @@ Then, in order:
    ahead of its base, and the branch has no open PR. Call the Skill tool with
    "oliverjwroberts-dotclaude:raise-pr" and the argument `open <branch> <base>`. Pass it
    which tickets merged, which are blocked, which findings became tickets, which choices were
-   left for the user, which checks ran, and whether a second fix pass went unreviewed.
+   left for the user, what was left out of scope, which checks ran, and whether a second fix
+   pass went unreviewed.
 
 A fix that `review-code` or `diagnose` asked for, on a branch with no open PR, stops after
 step 1. The skill that asked for the fix owns its review. Say that nothing has been pushed.
+
+## 5. Report
+
+Report once per run, after everything else. Say what works now and give the PR URL, in one or
+two sentences. Then give only the lines that apply:
+
+```markdown
+- **Needs you:** <each choice, failed check, blocked ticket, or manual step>
+- **Not verified:** <what did not run, and why>
+- **Out of scope:** <everything found and left alone, one line each>
+```
+
+- When the PR body lists an item, give the count and point at the PR.
+- With no PR, name the checks that ran.
+- Leave out findings already fixed and how the work went.
+- Never drop an item to make the report shorter. Out-of-scope items are the ones most often
+  lost.
